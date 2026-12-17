@@ -3,177 +3,256 @@
   "type": "device",
   "name": "Fingrid / Datahub Finland",
   "description": {
-    "en": "Consommation horaire des compteurs finlandais",
-    "fr": "Intégration Fingrid / Datahub Finland pour Gladys Assistant.",
-    "de": "Fingrid / Datahub Finland-Integration für Gladys Assistant.",
-    "es": "Integración de Fingrid / Datahub Finland para Gladys Assistant."
+    "en": "Hourly electricity consumption of Finnish metering points",
+    "fr": "Consommation électrique horaire des compteurs finlandais",
+    "de": "Stündlicher Stromverbrauch finnischer Zählpunkte",
+    "es": "Consumo eléctrico horario de los contadores finlandeses"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-fingrid-datahub-finland:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-fingrid-datahub-finland/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
+  "countries": ["FI"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration reads the hourly electricity consumption published by Fingrid (Datahub metering data, Open Data service). Create a free account on the Fingrid Open Data portal, subscribe to the API and paste your API key below.",
+        "fr": "L'intégration lit la consommation électrique horaire publiée par Fingrid (données de comptage Datahub, service Open Data). Créez un compte gratuit sur le portail Fingrid Open Data, abonnez-vous à l'API et collez votre clé d'API ci-dessous.",
+        "de": "Die Integration liest den stündlichen Stromverbrauch, den Fingrid veröffentlicht (Datahub-Messdaten, Open-Data-Dienst). Erstellen Sie ein kostenloses Konto im Fingrid-Open-Data-Portal, abonnieren Sie die API und tragen Sie unten Ihren API-Schlüssel ein.",
+        "es": "La integración lee el consumo eléctrico horario que publica Fingrid (datos de medición de Datahub, servicio Open Data). Cree una cuenta gratuita en el portal Fingrid Open Data, suscríbase a la API y pegue su clave de API a continuación."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://data.fingrid.fi/en/instructions",
+          "label": {
+            "en": "Fingrid Open Data instructions",
+            "fr": "Instructions Fingrid Open Data",
+            "de": "Anleitung Fingrid Open Data",
+            "es": "Instrucciones de Fingrid Open Data"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
+      "key": "api_key",
+      "type": "secret",
+      "label": { "en": "API key", "fr": "Clé d'API", "de": "API-Schlüssel", "es": "Clave de API" },
       "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+        "en": "Your personal key of the Fingrid Open Data API.",
+        "fr": "Votre clé personnelle de l'API Fingrid Open Data.",
+        "de": "Ihr persönlicher Schlüssel der Fingrid-Open-Data-API.",
+        "es": "Su clave personal de la API de Fingrid Open Data."
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "required": true
     },
     {
-      "key": "longitude",
+      "key": "dataset_id",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Dataset number",
+        "fr": "Numéro du jeu de données",
+        "de": "Datensatznummer",
+        "es": "Número del conjunto de datos"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Fingrid dataset to read. 358 is the hourly consumption by customer type; any other hourly consumption dataset works.",
+        "fr": "Jeu de données Fingrid à lire. 358 est la consommation horaire par type de client ; tout autre jeu de consommation horaire convient.",
+        "de": "Zu lesender Fingrid-Datensatz. 358 ist der stündliche Verbrauch nach Kundentyp; jeder andere stündliche Verbrauchsdatensatz funktioniert.",
+        "es": "Conjunto de datos de Fingrid que se lee. 358 es el consumo horario por tipo de cliente; sirve cualquier otro conjunto de consumo horario."
+      },
+      "placeholder": { "en": "e.g. 358", "fr": "ex. 358", "de": "z. B. 358", "es": "p. ej. 358" },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 358,
+      "min": 1,
+      "max": 100000
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Fingrid is queried, in seconds. The data changes about once a day: one hour is plenty.",
+        "fr": "Fréquence d'interrogation de Fingrid, en secondes. Les données changent environ une fois par jour : une heure suffit.",
+        "de": "Wie oft Fingrid abgefragt wird, in Sekunden. Die Daten ändern sich etwa einmal täglich: eine Stunde genügt.",
+        "es": "Con qué frecuencia se consulta Fingrid, en segundos. Los datos cambian una vez al día aproximadamente: una hora basta."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 3600,
+      "min": 600,
+      "max": 86400
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the Fingrid connection",
+        "fr": "Tester la connexion à Fingrid",
+        "de": "Fingrid-Verbindung testen",
+        "es": "Probar la conexión con Fingrid"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_consumption_data",
+      "label": {
+        "en": "New consumption data",
+        "fr": "Nouvelles données de consommation",
+        "de": "Neue Verbrauchsdaten",
+        "es": "Nuevos datos de consumo"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Fingrid published a more recent hour of consumption.",
+        "fr": "Fingrid a publié une heure de consommation plus récente.",
+        "de": "Fingrid hat eine neuere Verbrauchsstunde veröffentlicht.",
+        "es": "Fingrid ha publicado una hora de consumo más reciente."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Consumption device",
+            "fr": "Appareil de consommation",
+            "de": "Verbrauchsgerät",
+            "es": "Dispositivo de consumo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "value_kwh",
+          "type": "number",
+          "label": {
+            "en": "Consumption of the hour (kWh)",
+            "fr": "Consommation de l'heure (kWh)",
+            "de": "Verbrauch der Stunde (kWh)",
+            "es": "Consumo de la hora (kWh)"
+          }
+        },
+        {
+          "key": "hour",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Start of the hour (ISO 8601)",
+            "fr": "Début de l'heure (ISO 8601)",
+            "de": "Beginn der Stunde (ISO 8601)",
+            "es": "Inicio de la hora (ISO 8601)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "fetch_failed",
+      "label": {
+        "en": "Fingrid unreachable",
+        "fr": "Fingrid injoignable",
+        "de": "Fingrid nicht erreichbar",
+        "es": "Fingrid inaccesible"
+      },
+      "description": {
+        "en": "Reading the data failed (invalid key, quota, network). Fired once per outage.",
+        "fr": "La lecture des données a échoué (clé invalide, quota, réseau). Émis une fois par panne.",
+        "de": "Das Lesen der Daten ist fehlgeschlagen (Schlüssel, Kontingent, Netz). Einmal pro Ausfall.",
+        "es": "Falló la lectura de los datos (clave, cuota, red). Se emite una vez por incidente."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Consumption device",
+            "fr": "Appareil de consommation",
+            "de": "Verbrauchsgerät",
+            "es": "Dispositivo de consumo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "message",
+          "type": "string",
+          "label": { "en": "Error", "fr": "Erreur", "de": "Fehler", "es": "Error" }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_consumption",
+      "label": {
+        "en": "Refresh the consumption",
+        "fr": "Rafraîchir la consommation",
+        "de": "Verbrauch aktualisieren",
+        "es": "Actualizar el consumo"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read Fingrid now and update the consumption values.",
+        "fr": "Interroge Fingrid maintenant et met à jour les valeurs de consommation.",
+        "de": "Fragt Fingrid jetzt ab und aktualisiert die Verbrauchswerte.",
+        "es": "Consulta Fingrid ahora y actualiza los valores de consumo."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "last_hour_kwh",
+          "type": "number",
+          "label": {
+            "en": "Last hour (kWh)",
+            "fr": "Dernière heure (kWh)",
+            "de": "Letzte Stunde (kWh)",
+            "es": "Última hora (kWh)"
+          }
+        },
+        {
+          "key": "last_24h_kwh",
+          "type": "number",
+          "label": {
+            "en": "Last 24 hours (kWh)",
+            "fr": "24 dernières heures (kWh)",
+            "de": "Letzte 24 Stunden (kWh)",
+            "es": "Últimas 24 horas (kWh)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "consumption_status",
+      "label": {
+        "en": "Finnish consumption",
+        "fr": "Consommation finlandaise",
+        "de": "Finnischer Verbrauch",
+        "es": "Consumo finlandés"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Last hour and last 24 hours of consumption, with a refresh button.",
+        "fr": "Dernière heure et 24 dernières heures de consommation, avec un bouton de rafraîchissement.",
+        "de": "Letzte Stunde und letzte 24 Stunden Verbrauch, mit Aktualisierungsknopf.",
+        "es": "Última hora y últimas 24 horas de consumo, con un botón de actualización."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
   ]
 }

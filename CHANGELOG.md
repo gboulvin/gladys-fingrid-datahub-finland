@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Fingrid / Datahub Finland integration, created from the Gladys JavaScript template.
+- Hourly electricity consumption read from the Fingrid Open Data API (API key, dataset 358 by default): a "Fingrid consumption" device with the last published hour and the last 24 hours, in kWh, dated by their own hour.
+- Scene triggers `new_consumption_data` and `fetch_failed`, scene action `refresh_consumption`, dashboard widget `consumption_status`, and a "Test the Fingrid connection" button.
+- Cloud transport and Finland (`FI`) declared in the manifest; every text in English, French, German and Spanish; new cover image.
+
+### Removed
+
+- The demonstration devices of the template (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example, with their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-fingrid-datahub-finland/commits/main

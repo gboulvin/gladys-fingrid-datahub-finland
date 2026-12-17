@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Added
 
 - First version of the Fingrid / Datahub Finland integration, created from the Gladys JavaScript template.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The demonstration devices of the template (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example, with their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-fingrid-datahub-finland/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-fingrid-datahub-finland/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-fingrid-datahub-finland/releases/tag/v1.1.0
